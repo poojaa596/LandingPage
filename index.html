@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future Vision: Activating - DwarfEye</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a0a1a 0%, #000 30%, #0a0a2a 70%, #000 100%);
+      color: #ffffff;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Orbitron', sans-serif;
+      overflow: hidden;
+      position: relative;
+      perspective: 1000px;
+    }
+
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(0, 240, 255, 0.4);
+      border-radius: 50%;
+      animation: float var(--duration) infinite ease-in-out;
+      filter: blur(1px);
+      box-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+    }
+
+    .grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(160, 0, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(160, 0, 255, 0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: -1;
+      opacity: 0.2;
+      animation: gridPulse 8s infinite alternate;
+    }
+
+    .scan-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.7), transparent);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+      animation: scan 4s linear infinite;
+      z-index: 1;
+      opacity: 0.7;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      max-width: 90%;
+      padding: 40px;
+      background: rgba(10, 15, 30, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      box-shadow: 0 0 30px rgba(160, 0, 255, 0.2), 
+                  0 0 80px rgba(160, 0, 255, 0.1),
+                  inset 0 0 20px rgba(0, 240, 255, 0.1);
+      transform-style: preserve-3d;
+      animation: floatContainer 8s infinite ease-in-out;
+    }
+
+    .logo {
+      margin: 0 auto 30px;
+      width: 220px;
+    }
+
+    .logo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 0 10px #00f0ff88);
+    }
+
+    .main-heading {
+      font-size: 3.5rem;
+      margin: 20px 0;
+      color: #00F0FF;
+      text-shadow: 0 0 10px #00F0FF, 0 0 20px #A000FF;
+      animation: fadeIn 2s ease-in-out, blinkText 2.5s infinite alternate;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .text {
+      font-size: 1.8rem;
+      
+    }
+
+    .tagline {
+      margin-top: 25px;
+      font-size: 1.4rem;
+      color: #e0e0e0;
+      letter-spacing: 1px;
+      font-family: 'Exo 2', sans-serif;
+      line-height: 1.8;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      padding: 15px;
+    }
+
+    .tagline span {
+      color: #00F0FF;
+      font-weight: 600;
+      text-shadow: 0 0 10px #00F0FF88;
+    }
+
+    .progress-container {
+      width: 100%;
+      max-width: 500px;
+      height: 10px;
+      background: rgba(0, 30, 50, 0.3);
+      border-radius: 10px;
+      margin: 40px auto 20px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      box-shadow: inset 0 0 10px rgba(160, 0, 255, 0.1);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #A000FF, #00F0FF, #A000FF);
+      border-radius: 10px;
+      animation: progress 4s infinite ease-in-out;
+      box-shadow: 0 0 10px #00F0FF;
+    }
+
+    .progress-text {
+      color: #A000FF;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-top: 10px;
+      animation: fadeIn 5s ease-in-out;
+    }
+
+    .social-links {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+      transition: all 0.4s ease;
+      width: 80px;
+    }
+
+    .social-icon {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(160, 0, 255, 0.1);
+      border-radius: 50%;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      transition: all 0.4s ease;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .social-icon::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, #A000FF, #00F0FF);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+    }
+
+    .social-link:hover .social-icon {
+      transform: translateY(-8px);
+      color: #fff;
+      box-shadow: 0 0 15px #00F0FF;
+    }
+
+    .social-link:hover .social-icon::before {
+      opacity: 1;
+    }
+
+    .social-name {
+      font-size: 0.8rem;
+      font-family: 'Exo 2', sans-serif;
+      letter-spacing: 1px;
+      opacity: 0.8;
+      transition: opacity 0.4s ease;
+    }
+
+    .social-link:hover .social-name {
+      opacity: 1;
+      color: #00F0FF;
+    }
+
+    
+    /* Animations */
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(10px, 15px); }
+      50% { transform: translate(20px, -10px); }
+      75% { transform: translate(-15px, 10px); }
+    }
+
+    @keyframes gridPulse {
+      0% { opacity: 0.15; }
+      100% { opacity: 0.25; }
+    }
+
+    @keyframes scan {
+      0% { top: 0%; }
+      100% { top: 100%; }
+    }
+
+    @keyframes floatContainer {
+      0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+      25% { transform: translateY(-10px) rotateX(2deg) rotateY(1deg); }
+      50% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+      75% { transform: translateY(-8px) rotateX(-1deg) rotateY(-2deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes blinkText {
+      0% { text-shadow: 0 0 10px #00F0FF, 0 0 20px #A000FF; }
+      100% { text-shadow: 0 0 15px #00F0FF, 0 0 30px #A000FF; }
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes cursor {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes progress {
+      0%, 100% { width: 30%; }
+      50% { width: 85%; }
+    }
+
+    @keyframes notify {
+      0%, 100% { opacity: 0; transform: translateY(20px); }
+      10%, 90% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+  <div class="grid"></div>
+  <div class="scan-line"></div>
+
+  <div class="container">
+    <div class="logo">
+      <img src="logo.png" alt="DwarfEye Logo">
+    </div>
+
+    <h1 class="main-heading">FUTURE VISION : ACTIVATING...</h1>
+    
+
+    <div class="tagline">
+      <span>The Eye Sees.</span> <br>
+      <span>The Brain Constructs.</span> <br>
+      <span>A New Intelligence is About to Begin</span>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar"></div>
+    </div>
+    <div class="progress-text">SYSTEM INITIALIZATION IN PROGRESS</div>
+
+   
+  <script>
+    const particlesContainer = document.getElementById('particles');
+    const particleCount = 60;
+    
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      const size = Math.random() * 3 + 1;
+      const posX = Math.random() * 100;
+      const posY = Math.random() * 100;
+      const duration = 5 + Math.random() * 10;
+      const delay = Math.random() * 5;
+      
+      particle.style.width = ${size}px;
+      particle.style.height = ${size}px;
+      particle.style.left = ${posX}%;
+      particle.style.top = ${posY}%;
+      particle.style.opacity = Math.random() * 0.4 + 0.2;
+      particle.style.setProperty('--duration', ${duration}s);
+      particle.style.animationDelay = ${delay}s;
+      
+      particlesContainer.appendChild(particle);
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      const container = document.querySelector('.container');
+      const xAxis = (window.innerWidth / 2 - e.pageX) / 30;
+      const yAxis = (window.innerHeight / 2 - e.pageY) / 30;
+      container.style.transform = rotateY(${xAxis}deg) rotateX(${yAxis}deg);
+    });
+
+    const visionText = document.querySelector('.vision-text');
+    setTimeout(() => {
+      visionText.style.animation = 'typing 5s steps(40) 1s forwards';
+    }, 1000);
+  </script>
+</body>
+</html>
